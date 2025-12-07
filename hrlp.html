@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> </title>
+    <style>
+     body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: white; 
+            color: #333;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            width: 100vw; 
+            overflow: hidden; 
+        }
+
+        .chat-container {
+            width: 100%; 
+            height: 100%; 
+            background-color: white;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        .chat-header {
+            background-color: #007bff;
+            color: white;
+            padding: 20px;
+            text-align: center;
+            font-size: 1.3em;
+            font-weight: bold;
+        }
+
+        .chat-box {
+            flex-grow: 1;
+            padding: 15px;
+            overflow-y: auto;
+            background-color: #f0f2f5; 
+        }
+
+        .message {
+            margin-bottom: 12px;
+            max-width: 75%;
+            padding: 10px 15px;
+            border-radius: 20px;
+            line-height: 1.4;
+            word-wrap: break-word;
+        }
+
+        .sent {
+            background-color: #007bff;
+            color: white;
+            margin-right: auto;
+            margin-left: 25%; 
+            border-bottom-left-radius: 5px;
+        }
+
+        .received {
+            background-color: #ffbb00; 
+            color: #333;
+            margin-left: auto;
+            margin-right: 25%;
+            border-bottom-right-radius: 5px;
+        }
+
+        .chat-input {
+            display: flex;
+            padding: 15px;
+            border-top: 1px solid #ccc; 
+            background-color: white;
+        }
+
+        .chat-input input[type="text"] {
+            flex-grow: 1;
+            padding: 12px;
+            border: 1px solid #ced4da;
+            border-radius: 25px;
+            margin-left: 10px;
+            font-size: 1.1em;
+            direction: rtl;
+        }
+
+        .chat-input button {
+            background-color: #007bff;
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 45px;
+            height: 45px;
+            font-size: 1.5em;
+            cursor: pointer;
+            transition: background-color 0.2s;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .chat-input button:hover {
+            background-color: #0056b3;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="chat-container">
+        <div class="chat-header">
+            صفحة الشكاوي
+        </div>
+
+        <div class="chat-box" id="chatBox">
+            <div class="message received">مرحباً! تفضل نحن في مساعدتك    .</div>
+            
+
+        </div>
+
+        <div class="chat-input">
+            <input type="text" id="messageInput" placeholder="اكتب الشكوي هنا...">
+            <button onclick="sendMessage()">⬆️</button>
+        </div>
+    </div>
+
+    <script>
+        function sendMessage() {
+            const inputField = document.getElementById('messageInput');
+            const messageText = inputField.value.trim();
+
+            if (messageText === '') {
+                return;
+            }
+
+            const chatBox = document.getElementById('chatBox');
+
+            const newMessage = document.createElement('div');
+            newMessage.classList.add('message', 'sent');
+            newMessage.textContent = messageText;
+
+            chatBox.appendChild(newMessage);
+
+            inputField.value = '';
+
+            chatBox.scrollTop = chatBox.scrollHeight;
+            
+            setTimeout(() => {
+                const response = document.createElement('div');
+                response.classList.add('message', 'received');
+                response.textContent = "تم استلام رسالتك،وسيتواصل معك فريق الدعم في اقرب وقت..";
+                chatBox.appendChild(response);
+                chatBox.scrollTop = chatBox.scrollHeight;
+            }, 1000);
+        }
+        
+        document.getElementById('messageInput').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                sendMessage();
+            }
+        });
+    </script>
+</body>
+</html>

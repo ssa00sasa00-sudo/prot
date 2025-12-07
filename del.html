@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> </title>
+    <style>
+        :root {
+            --danger-color: #d32f2f;
+            --danger-light: #ffcdd2;
+            --text-dark: #212529;
+            --shadow-subtle: 0 6px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        body {
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background-color: var(--danger-light);
+            font-family: 'Tajawal', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            direction: rtl;
+            text-align: center;
+        }
+
+        .message-card {
+            background-color: white;
+            padding: 50px 70px;
+            border-radius: 12px;
+            box-shadow: var(--shadow-subtle);
+            max-width: 500px;
+            width: 90%;
+            opacity: 0;
+            animation: fadeIn 0.8s ease-out forwards;
+        }
+
+        .icon {
+            font-size: 5em;
+            color: var(--danger-color);
+            margin-bottom: 20px;
+            line-height: 1;
+            font-weight: 200;
+        }
+
+        .message-card h1 {
+            color: var(--danger-color);
+            font-size: 2.2em;
+            margin-bottom: 15px;
+            border-bottom: 2px solid var(--danger-light);
+            padding-bottom: 10px;
+        }
+
+        .message-card p {
+            color: var(--text-dark);
+            font-size: 1.1em;
+            margin-bottom: 30px;
+            line-height: 1.6;
+        }
+        
+        .action-link {
+            display: inline-block;
+            padding: 12px 30px;
+            background-color: var(--text-dark);
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: 600;
+            transition: background-color 0.3s ease, transform 0.2s;
+        }
+
+        .action-link:hover {
+            background-color: #495057;
+            transform: translateY(-2px);
+        }
+
+        @keyframes fadeIn {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="message-card">
+        <div class="icon">
+            ✕
+        </div>
+        <h1>تم رفض الطلب</h1>
+     
+        <a href="appimentdoc.html" class="action-link">العودة إلى المواعيد</a>
+    </div>
+
+</body>
+</html>

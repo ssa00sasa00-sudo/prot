@@ -1,0 +1,186 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background-color: #f0f0f0; 
+    direction: rtl; }
+
+
+.background-image {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: url('5832212774044503103.jpg'); 
+    background-size: cover;
+    background-position: center;
+    /* عشان باهتة وضباببيه */
+    filter: blur(5px) brightness(0.8);
+    z-index: -1; 
+}
+
+/* 2.  تسجيل الدخول - تأثير  */
+.login-card {
+    background: rgba(255, 255, 255, 0.2); 
+    border-radius: 20px;
+    padding: 40px;
+    width: 380px;
+    max-width: 90%;
+    box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37); /* ظل خفيف */
+    backdrop-filter: blur(10px); /* الضباب */
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    color: #fff; 
+    text-align: center;
+}
+
+h2 {
+    font-size: 1.8em;
+    margin-bottom: 5px;
+    color: #fff;
+    font-weight: 500;
+}
+
+p {
+    margin-bottom: 25px;
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 0.9em;
+}
+
+
+.input-group {
+    position: relative;
+    margin-bottom: 20px;
+}
+
+.input-group input {
+    width: 100%;
+    padding: 12px 15px;
+    border: none;
+    background: rgba(255, 255, 255, 0.1); 
+    border-radius: 8px;
+    font-size: 1em;
+    color: #fff;
+    outline: none;
+    transition: all 0.3s ease;
+}
+
+.input-group input::placeholder {
+    color: rgba(255, 255, 255, 0.6);
+}
+
+.input-group input:focus {
+    background: rgba(255, 255, 255, 0.2);
+}
+
+.password-toggle {
+    position: absolute;
+    top: 50%;
+    left: 15px; 
+    transform: translateY(-50%);
+    cursor: pointer;
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 1.1em;
+}
+
+
+/* تذكرني  */
+.options {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+    font-size: 0.9em;
+}
+
+.remember-me {
+    color: rgba(255, 255, 255, 0.7);
+    cursor: pointer;
+}
+
+.forgot-password {
+    color: rgba(255, 255, 255, 0.7);
+    text-decoration: none;
+    transition: color 0.3s;
+}
+
+.forgot-password:hover {
+    color: #fff;
+}
+
+
+/*   تسجيل الدخول الرئيسي  */
+.sign-in-button {
+    width: 100%;
+    padding: 12px;
+    border: none;
+    border-radius: 8px;
+    font-size: 1.1em;
+    font-weight: bold;
+    cursor: pointer;
+    background: linear-gradient(to right, #6a82fb, #fc5c7d); 
+    color: #fff;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+    transition: transform 0.2s;
+}
+
+.sign-in-button:hover {
+    transform: scale(1.02);
+}
+.divider {
+    margin: 25px 0;
+    position: relative;
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 0.85em;
+}
+
+.divider::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: rgba(255, 255, 255, 0.3);
+    z-index: 0;
+}
+
+.divider span {
+    background: rgba(45, 45, 45, 0.2); 
+    padding: 0 10px;
+    position: relative;
+    z-index: 1;
+}
+.sign-in-button a{color:white;
+    text-decoration: none;}
+.social-login {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 30px;
+}
+
+.social-button {
+    flex: 1;
+    padding: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.1);
+    color: #443f3f;
+    font-size: 0.9em;
+    cursor: pointer;
+    transition: background 0.3s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}

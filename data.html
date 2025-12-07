@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> نموذج إدخال بيانات المريض</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background-color: #f8f9fa;
+            color: #343a40;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            min-height: 100vh;
+        }
+
+        .form-container {
+            background-color: white;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+            width: 100%;
+            max-width: 600px;
+        }
+
+        h1 {
+            color: #007bff;
+            border-bottom: 2px solid #007bff;
+            padding-bottom: 10px;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #495057;
+            text-align: right;
+        }
+
+        input[type="text"],
+        input[type="tel"],
+        select,
+        textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ced4da;
+            border-radius: 6px;
+            box-sizing: border-box;
+            font-size: 1em;
+            direction: rtl;
+            transition: border-color 0.3s;
+        }
+
+        input:focus,
+        select:focus,
+        textarea:focus {
+            border-color: #007bff;
+            outline: none;
+            box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.25);
+        }
+
+        textarea {
+            resize: vertical;
+            height: 120px;
+        }
+
+        .submit-button {
+            background-color: #28a745;
+            color: white;
+            padding: 15px 30px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1.1em;
+            font-weight: bold;
+            margin-top: 15px;
+            transition: background-color 0.3s;
+            width: 100%;
+        }
+
+        .submit-button:hover {
+            background-color: #218838;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="form-container">
+        <h1>تسجيل بيانات الحالة الطارئة</h1>
+
+        <div class="form-group">
+            <label for="patient_name">الاسم الكامل للمريض:</label>
+            <input type="text" id="patient_name" name="patient_name" required placeholder="أدخل اسم المريض">
+        </div>
+
+        <div class="form-group">
+            <label for="phone_number">رقم الهاتف/الاتصال:</label>
+            <input type="tel" id="phone_number" name="phone_number" required placeholder="مثال: ********010">
+        </div>
+
+        <div class="form-group">
+            <label for="gender">النوع (الجنس):</label>
+            <select id="gender" name="gender" required>
+                <option value="" disabled selected>اختر النوع</option>
+                <option value="male">ذكر</option>
+                <option value="female">أنثى</option>
+            </select>
+        </div>
+        
+        <div class="form-group">
+            <label for="current_status">تصنيف الحالة:</label>
+            <select id="current_status" name="current_status" required>
+                <option value="" disabled selected>اختر تصنيف الحالة</option>
+                <option value="critical">حرجة جداً</option>
+                <option value="urgent">طارئة</option>
+                <option value="stable">مستقرة</option>
+                <option value="referral">تحويل/غير طارئة</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label for="details">تفاصيل الشكوى/الحالة الحالية:</label>
+            <textarea id="details" name="details" required placeholder="الرجاء وصف الأعراض ووقت حدوثها وأي تاريخ مرضي مهم..."></textarea>
+        </div>
+
+        <div class="form-group">
+           <a href="sed.html"> <button type="submit" class="submit-button">تسجيل البيانات وإرسالها و سيتم التواصل معك حالا</button></a>
+        </div>
+
+    </div>
+
+</body>
+</html>

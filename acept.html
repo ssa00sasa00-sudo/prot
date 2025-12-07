@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تأكيد الحجز</title>
+    <style>
+        
+        :root {
+            --success-color: #28a745; 
+            --background-color: #e8f5e9; 
+            --text-color: #333;
+        }
+
+
+        body {
+            margin: 0;
+            display: flex;
+            justify-content: center; 
+            align-items: center; 
+            height: 100vh; 
+            background-color: var(--background-color);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            direction: rtl; 
+        }
+        
+        .confirmation-box {
+            background-color: white;
+            padding: 40px 60px;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            border-top: 5px solid var(--success-color); 
+        }
+
+        .confirmation-box h1 {
+            color: var(--success-color);
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        .confirmation-box p {
+            color: var(--text-color);
+            font-size: 1.1em;
+            margin-top: 0;
+        }
+        
+        .icon {
+            font-size: 4em;
+            color: var(--success-color);
+            margin-bottom: 20px;
+            line-height: 1;
+        }
+
+   
+        .back-btn {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 10px 25px;
+            background-color: var(--success-color);
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            transition: background-color 0.3s;
+            font-weight: 600;
+        }
+
+        .back-btn:hover {
+            background-color: #1e7e34;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="confirmation-box">
+        <div class="icon">
+            ✓ 
+        </div>
+        <h1>تم تأكيد الحجز</h1>
+        <p>لقد تم تأكيد حجزك بنجاح. سيتم التواصل مع المريض قريباً.</p>
+        <a href="doc.html" class="back-btn">العودة إلى الصفحة الرئيسية</a>
+    </div>
+
+</body>
+</html>

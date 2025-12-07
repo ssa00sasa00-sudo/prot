@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>   </title>
+    <style>
+    
+        :root {
+            --primary-color: #007bff;
+            --secondary-color: #6c757d; 
+            --background-light: #f8f9fa; 
+            --border-color: #dee2e6;
+            --section-header-bg: #e9ecef; 
+            --icon-color: #20c997;
+        }
+        
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--background-light);
+            text-align: right;
+            line-height: 1.6;
+        }
+
+      
+        .cv-report-container {
+            padding: 40px;
+            max-width: 850px; 
+            margin: 40px auto; 
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15); 
+        }
+
+     
+        .header {
+            text-align: center;
+            padding-bottom: 20px;
+            border-bottom: 3px solid var(--primary-color);
+            margin-bottom: 30px;
+        }
+
+        .header h1 {
+            color: #333;
+            margin: 0;
+            font-size: 2.5em;
+        }
+
+        .header p {
+            color: var(--secondary-color);
+            margin: 5px 0 0 0;
+            font-size: 1.1em;
+        }
+
+       
+        .section {
+            margin-bottom: 30px;
+        }
+
+        .section-title {
+            background-color: var(--section-header-bg);
+            color: #333;
+            padding: 10px 15px;
+            border-right: 5px solid var(--icon-color); 
+            margin-bottom: 15px;
+            font-size: 1.4em;
+            font-weight: 600;
+        }
+
+        
+        .detail-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .detail-list li {
+            padding: 8px 0;
+            border-bottom: 1px dashed var(--border-color);
+            display: flex;
+            justify-content: space-between; 
+        }
+        
+        .detail-list li:last-child {
+            border-bottom: none;
+        }
+
+        .label {
+            font-weight: 600;
+            color: var(--primary-color);
+            width: 35%; 
+        }
+
+        .value {
+            color: #555;
+            width: 60%;
+            text-align: left; 
+        }
+        
+        .description-box {
+            background-color: #fff9e6; 
+            border-right: 4px solid var(--icon-color);
+            padding: 15px;
+            border-radius: 5px;
+            color: #495057;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="cv-report-container">
+        
+        <div class="header">
+            <h1>تقرير المريض: خالد حسين</h1>
+            <p>السجل الطبي رقم: 7890321</p>
+        </div>
+
+        <div class="section">
+            <div class="section-title">بيانات المريض الشخصية</div>
+            <ul class="detail-list">
+                <li>
+                    <span class="label">تاريخ الميلاد:</span>
+                    <span class="value">1970/01/22</span>
+                </li>
+                <li>
+                    <span class="label">الجنسية:</span>
+                    <span class="value">مصري</span>
+                </li>
+                <li>
+                    <span class="label">فصيلة الدم:</span>
+                    <span class="value">O+</span>
+                </li>
+                <li>
+                    <span class="label">جهة الاتصال في الطوارئ:</span>
+                    <span class="value">01002181227</span>
+                </li>
+            </ul>
+        </div>
+
+        <div class="section">
+            <div class="section-title">التاريخ الطبي الأخير</div>
+            <ul class="detail-list">
+                <li>
+                    <span class="label">الطبيب المعالج:</span>
+                    <span class="value">د. ناصر الأحمد</span>
+                </li>
+                <li>
+                    <span class="label">تاريخ آخر زيارة:</span>
+                    <span class="value">2025/12/01</span>
+                </li>
+                <li>
+                    <span class="label">الأمراض المزمنة المعروفة:</span>
+                    <span class="value">ارتفاع ضغط الدم، السكري (النوع الثاني)</span>
+                </li>
+                <li>
+                    <span class="label">حساسية معروفة:</span>
+                    <span class="value">لا يوجد</span>
+                </li>
+            </ul>
+        </div>
+
+        <div class="section">
+            <div class="section-title">التشخيص والعلاج الحالي</div>
+            <ul class="detail-list">
+                <li>
+                    <span class="label">التشخيص الحالي:</span>
+                    <span class="value">ارتفاع ضغط الدم غير المنضبط </span>
+                </li>
+                <li>
+                    <span class="label">الأدوية الموصوفة:</span>
+                    <span class="value">    (حقن انسولين )</span>
+                </li>
+            </ul>
+            
+            <p style="font-weight: 600; margin-top: 20px; color: #333;">ملخص الحالة والخطة:</p>
+            <div class="description-box">
+               الحاله في حاله مستقره ويجب الالتزام بي المعالج
+            </div>
+        </div>
+
+    </div>
+
+</body>
+</html>

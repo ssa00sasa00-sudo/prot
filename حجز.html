@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>  </title>
+    <style>
+     
+        :root {
+            --primary-color: #007bff;
+            --secondary-color: #6c757d;
+            --background-light: #f8f9fa; 
+            --border-color: #ced4da;
+            --danger-color: #dc3545;
+            --success-color: #28a745;
+        }
+        
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--background-light);
+            text-align: right;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: flex-end; 
+            align-items: center;
+            background-color: var(--primary-color); 
+            padding: 10px 30px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .logout-btn {
+            background-color: var(--danger-color);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            font-size: 16px;
+            cursor: pointer;
+            border-radius: 5px;
+            transition: background-color 0.3s ease, transform 0.2s;
+        }
+
+        .logout-btn:hover {
+            background-color: #c82333;
+            transform: translateY(-1px); 
+        }
+
+     
+        .center-container {
+            display: flex;
+            justify-content: center; 
+            margin: 30px 0;
+            padding: 10px;
+        }
+
+        .centered-element {
+           
+            background-color: white;
+            padding: 15px 30px;
+            border-radius: 8px; 
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08); 
+            min-width: 350px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .centered-element select, 
+        .centered-element input[type="datetime-local"], 
+        .centered-element button {
+            padding: 12px;
+            border-radius: 5px;
+            font-size: 16px;
+            direction: rtl; 
+            width: 100%; 
+            box-sizing: border-box; 
+        }
+
+        .centered-element select, 
+        .centered-element input[type="datetime-local"] {
+            border: 1px solid var(--border-color);
+        }
+
+
+        .submit-btn {
+            background-color: var(--success-color);
+            color: white;
+            border: none;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        .submit-btn:hover {
+            background-color: #1e7e34;
+        }
+        
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+       <a href="Back.html"> <button class="logout-btn">تسجيل الخروج</button></a>
+    </nav>
+
+    <div class="center-container">
+        <div class="centered-element">
+            <select name="specialization" id="specialization-select">
+                <option value="" disabled selected> اختر التخصص المطلوب -</option>
+                <option value="IT">صدر </option>
+                <option value="Marketing">مخ واعصاب </option>
+                <option value="Finance">باطنه</option>
+                <option value="HR">عظام</option>
+            </select>
+        </div>
+    </div>
+
+    <div class="center-container">
+        <div class="centered-element">
+            <select name="options" id="options-select">
+                <option value="" disabled selected> اختر الدكتور المطلوب -</option>
+                <option value="service1">د احمد رضا</option>
+                <option value="service2">د خالد رجب  </option>
+                <option value="service3">د منار عمر </option>
+            </select>
+        </div>
+    </div>
+
+    <div class="center-container">
+        <div class="centered-element">
+            <input type="datetime-local" id="appointment-time" name="appointment-time" title="يرجى تحديد التاريخ والوقت">
+        </div>
+    </div>
+
+    <div class="center-container">
+        <div class="centered-element">
+          <a href="sed.html">  <button type="submit" class="submit-btn">إرسال النموذج الآن</button></a>
+        </div>
+    </div>
+
+</body>
+</html>

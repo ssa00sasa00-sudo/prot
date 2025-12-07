@@ -1,0 +1,139 @@
+
+body {
+    font-family: 'Arial', sans-serif;
+    background-color: #f0f2f5;
+    margin: 0;
+    padding: 0;
+    direction: rtl; 
+    text-align: right;
+}
+
+.container {
+    max-width: 900px;
+    margin: 0 auto;  
+    padding: 20px 30px; 
+}
+
+
+.main-header {
+    display: flex;
+    justify-content: space-between; 
+    align-items: center;
+    padding-bottom: 20px;
+    border-bottom: 1px solid #eee;
+    margin-bottom: 20px;
+}
+
+.logo {
+    font-size: 30px;
+    font-weight: 800;
+    color: #4CAF50; 
+    flex-grow: 1; 
+    text-align: center;
+}
+
+.logo span {
+    color: #333;
+}
+
+.header-icons i, .secondary-icons i {
+    font-size: 20px;
+    margin-left: 15px;
+    color: #555;
+    cursor: pointer;
+}
+
+.search-bar {
+    display: flex;
+    align-items: center;
+    background-color: #fff;
+    border: 2px solid #ddd; 
+    border-radius: 50px;
+    padding: 8px 20px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+    margin-bottom: 30px;
+}
+
+.search-bar input {
+    flex-grow: 1;
+    border: none;
+    outline: none;
+    font-size: 16px;
+    padding: 0 10px;
+}
+
+.search-bar i {
+    color: #aaa;
+    font-size: 18px;
+}
+
+/* عنوان القسم */
+.section-title {
+    font-size: 22px;
+    font-weight: bold;
+    color: #333;
+    margin-bottom: 20px;
+    padding-right: 10px;
+}
+
+.categories-grid {
+    display: grid;
+    
+    grid-template-columns: repeat(4, 1fr); 
+    gap: 20px;
+}
+
+
+.category-card {
+    background-color: #fff;
+    border-radius: 12px;
+    padding: 20px 10px;
+    text-align: center;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.1);
+    transition: all 0.2s ease-in-out;
+    cursor: pointer;
+}
+
+.category-card:hover {
+    transform: translateY(-4px); 
+    box-shadow: 0 5px 15px rgba(0,0,0,0.15);
+}
+
+.category-card img {
+    width: 80px; 
+    height: 80px;
+    object-fit: cover;
+    border-radius: 50%; 
+    margin-bottom: 15px;
+    border: 3px solid #f0f0f0;
+}
+
+.category-card p {
+    font-size: 15px;
+    font-weight: 600;
+    color: #333;
+    margin: 0;
+}
+
+
+.category-card.special {
+    background-color: #e8f5e9;
+    border: 1px solid #66bb6a;
+}
+
+.category-card.special p {
+    color: #4CAF50;
+    font-weight: 700;
+}
+
+@media (max-width: 768px) {
+    .categories-grid {
+      
+        grid-template-columns: repeat(3, 1fr);
+        gap: 15px;
+    }
+    .container {
+        padding: 15px;
+    }
+} 
+a{text-decoration: none;}

@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title></title>   
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <style>
+     
+        :root {
+            --primary-color: #0d47a1; 
+            --danger-color: #e53935; 
+            --background-light: #f4f6f9; 
+            --shadow-color: rgba(0, 0, 0, 0.1);
+           
+            --color-bookings: #28a745; 
+            --color-edit: #ff9800; 
+            --color-updates: #00bcd4; 
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Tajawal', sans-serif;
+            background-color: var(--background-light);
+            text-align: right;
+        }
+        
+       
+        .navbar {
+            display: flex;
+            justify-content: space-between; 
+            align-items: center;
+            background-color: var(--primary-color);
+            padding: 15px 40px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+            color: white;
+        }
+
+        .navbar-title {
+            font-size: 1.6em;
+            font-weight: 700;
+        }
+
+        .logout-btn {
+            background-color: var(--danger-color);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            font-size: 16px;
+            cursor: pointer;
+            border-radius: 5px; 
+            text-decoration: none;
+            transition: background-color 0.3s ease;
+        }
+
+        .logout-btn:hover {
+            background-color: #c62828;
+        }
+   
+        .main-content {
+            padding: 60px 20px;
+            text-align: center;
+        }
+
+        .main-content h1 {
+            color: #333;
+            margin-bottom: 50px;
+            font-size: 2.5em;
+            font-weight: 700;
+        }
+
+        .buttons-container {
+            display: flex;
+            justify-content: center; 
+            gap: 40px; 
+            flex-wrap: wrap; 
+        }
+
+       
+        .action-button {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            width: 280px;
+            height: 180px;
+            padding: 20px;
+            font-size: 1.2em;
+            font-weight: 600;
+            color: white;
+            text-decoration: none;
+            border-radius: 12px; 
+            box-shadow: 0 8px 15px var(--shadow-color); 
+            transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1); 
+        }
+
+        .action-button:hover {
+            transform: translateY(-8px); 
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.25); 
+        }
+        
+        .action-button .icon {
+            font-size: 3em;
+            margin-bottom: 10px;
+        }
+
+        
+        .btn-bookings {
+            background-color: var(--color-bookings);
+        }
+
+        .btn-edit {
+            background-color: var(--color-edit);
+        }
+
+        .btn-updates {
+            background-color: var(--color-updates);
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="navbar-title">  </div>
+        <a href="Back.html" class="logout-btn">تسجيل الخروج</a>
+    </nav>
+
+    <div class="main-content">
+        <h1>مرحبا دكتورانا العزيز</h1>
+        
+        <div class="buttons-container">
+            
+            <a href="appimentdoc.html" class="action-button btn-bookings">
+                <i class="icon fas fa-calendar-check"></i>
+                الاطلاع على الحجوزات
+            </a>
+
+            <a href="apdate pa.html" class="action-button btn-edit">
+                <i class="icon fas fa-user-edit"></i>
+                تعديل بيانات مريض
+            </a>
+
+            <a href="apdate.html" class="action-button btn-updates">
+                <i class="icon fas fa-bullhorn"></i>
+                آخر التحديثات
+            </a>
+            
+        </div>
+    </div>
+
+</body>
+</html>

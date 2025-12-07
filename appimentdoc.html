@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مراجعة حجوزات مرضى</title>
+    <style>
+        /* (احتفظ بجميع أكواد CSS كما هي) */
+        :root {
+            --primary-color: #0d47a1; 
+            --danger-color: #e53935;
+            --success-color: #28a745;
+            --background-light: #f4f6f9; 
+            --border-color: #dee2e6;
+            --header-bg: #e9ecef;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--background-light);
+            text-align: right;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between; 
+            align-items: center;
+            background-color: var(--primary-color);
+            padding: 15px 40px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+            color: white;
+        }
+
+        .navbar-title {
+            font-size: 1.6em;
+            font-weight: 600;
+        }
+
+        .logout-btn {
+            background-color: var(--danger-color);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            font-size: 16px;
+            cursor: pointer;
+            border-radius: 5px; 
+            text-decoration: none;
+            transition: background-color 0.3s ease;
+        }
+
+        .logout-btn:hover {
+            background-color: #c62828;
+        }
+
+        .container {
+            padding: 30px 40px;
+            max-width: 1200px;
+            margin: 30px auto; 
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .container h1 {
+            color: #333;
+            margin-bottom: 25px;
+            text-align: center;
+        }
+
+        .bookings-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        .bookings-table th, .bookings-table td {
+            border: 1px solid var(--border-color);
+            padding: 12px;
+            text-align: right;
+            font-size: 15px;
+        }
+
+        .bookings-table th {
+            background-color: var(--header-bg);
+            color: #333;
+            font-weight: 700;
+        }
+
+        .bookings-table tbody tr:nth-child(even) {
+            background-color: #f2f2f2; 
+        }
+
+        .action-btns {
+            display: flex;
+            gap: 10px;
+            justify-content: center; 
+        }
+
+        /* تعديل الروابط لتظهر كأزرار */
+        .confirm-link, .reject-link {
+            text-decoration: none; /* إزالة خط تحت الرابط */
+            border: none;
+            padding: 8px 12px;
+            font-weight: 600;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+            font-size: 15px; /* لضمان نفس حجم النص */
+            text-align: center; /* توسيط النص داخل الرابط */
+            display: inline-block; /* لجعل التنسيقات تنطبق بشكل صحيح */
+        }
+
+        .confirm-link {
+            background-color: var(--success-color);
+            color: white;
+        }
+
+        .confirm-link:hover {
+            background-color: #1e7e34;
+        }
+
+        .reject-link {
+            background-color: var(--danger-color);
+            color: white;
+        }
+
+        .reject-link:hover {
+            background-color: #c82333;
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="navbar-title">مراجعة حجوزات</div>
+        <a href="Back.html" class="logout-btn">تسجيل الخروج</a>
+    </nav>
+
+    <div class="container">
+        
+        <table class="bookings-table">
+            <thead>
+                <tr>
+                    <th>اسم المريض</th>
+                    <th>تاريخ الحجز</th>
+                    <th>التخصص المطلوب</th>
+                    <th>الإجراءات</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr><td>أحمد محمد</td><td>2025/12/15 - 08:30 صباحاً</td><td>القلب والأوعية الدموية</td><td class="action-btns"><a href="acept.html" class="confirm-link">تأكيد الحجز</a><a href="del.html" class="reject-link">رفض الحجز</a></td></tr>
+                <tr><td>سارة إبراهيم</td><td>2025/12/15 - 10:00 صباحاً</td><td>القلب والأوعية الدموية</td><td class="action-btns"><a href="acept.html" class="confirm-link">تأكيد الحجز</a><a href="del.html" class="reject-link">رفض الحجز</a></td></tr>
+                <tr><td>خالد فهد</td><td>2025/12/16 - 11:30 صباحاً</td><td>القلب والأوعية الدموية</td><td class="action-btns"><a href="acept.html" class="confirm-link">تأكيد الحجز</a><a href="del.html" class="reject-link">رفض الحجز</a></td></tr>
+                <tr><td>علي محمود</td><td>2025/12/16 - 02:30 مساءً</td><td>القلب والأوعية الدموية</td><td class="action-btns"><a href="acept.html" class="confirm-link">تأكيد الحجز</a><a href="del.html" class="reject-link">رفض الحجز</a></td></tr>
+                <tr><td>فهد القحطاني</td><td>2025/12/17 - 09:00 صباحاً</td><td>القلب والأوعية الدموية</td><td class="action-btns"><a href="acept.html" class="confirm-link">تأكيد الحجز</a><a href="del.html" class="reject-link">رفض الحجز</a></td></tr>
+                <tr><td>نورا سليمان</td><td>2025/12/17 - 01:00 مساءً</td><td>القلب والأوعية الدموية</td><td class="action-btns"><a href="acept.html" class="confirm-link">تأكيد الحجز</a><a href="del.html" class="reject-link">رفض الحجز</a></td></tr>
+                <tr><td>يوسف العبدالله</td><td>2025/12/18 - 11:30 صباحاً</td><td>القلب والأوعية الدموية</td><td class="action-btns"><a href="acept.html" class="confirm-link">تأكيد الحجز</a><a href="del.html" class="reject-link">رفض الحجز</a></td></tr>
+                <tr><td>مريم الهاشمي</td><td>2025/12/18 - 04:00 مساءً</td><td>القلب والأوعية الدموية</td><td class="action-btns"><a href="acept.html" class="confirm-link">تأكيد الحجز</a><a href="del.html" class="reject-link">رفض الحجز</a></td></tr>
+                <tr><td>جمال ناصر</td><td>2025/12/19 - 09:30 صباحاً</td><td>القلب والأوعية الدموية</td><td class="action-btns"><a href="acept.html" class="confirm-link">تأكيد الحجز</a><a href="del.html" class="reject-link">رفض الحجز</a></td></tr>
+                <tr><td>هند ماجد</td><td>2025/12/19 - 02:00 مساءً</td><td>القلب والأوعية الدموية</td><td class="action-btns"><a href="acept.html" class="confirm-link">تأكيد الحجز</a><a href="del.html" class="reject-link">رفض الحجز</a></td></tr>
+                <tr><td>طارق عادل</td><td>2025/12/20 - 10:30 صباحاً</td><td>القلب والأوعية الدموية</td><td class="action-btns"><a href="acept.html" class="confirm-link">تأكيد الحجز</a><a href="reject.html" class="reject-link">رفض الحجز</a></td></tr>
+                <tr><td>ريما سعيد</td><td>2025/12/20 - 01:30 مساءً</td><td>القلب والأوعية الدموية</td><td class="action-btns"><a href="acept.html" class="confirm-link">تأكيد الحجز</a><a href="del.html" class="reject-link">رفض الحجز</a></td></tr>
+                <tr><td>فيصل بدر</td><td>2025/12/21 - 08:00 صباحاً</td><td>القلب والأوعية الدموية</td><td class="action-btns"><a href="acept.html" class="confirm-link">تأكيد الحجز</a><a href="del.html" class="reject-link">رفض الحجز</a></td></tr>
+                <tr><td>ليلى سامي</td><td>2025/12/21 - 03:00 مساءً</td><td>القلب والأوعية الدموية</td><td class="action-btns"><a href="acept.html" class="confirm-link">تأكيد الحجز</a><a href="del.html" class="reject-link">رفض الحجز</a></td></tr>
+                <tr><td>ماجد زكي</td><td>2025/12/22 - 12:00 ظهراً</td><td>القلب والأوعية الدموية</td><td class="action-btns"><a href="acept.html" class="confirm-link">تأكيد الحجز</a><a href="del.html" class="reject-link">رفض الحجز</a></td></tr>
+                <tr><td>نادية كمال</td><td>2025/12/22 - 04:30 مساءً</td><td>القلب والأوعية الدموية</td><td class="action-btns"><a href="acept.html" class="confirm-link">تأكيد الحجز</a><a href="del.html" class="reject-link">رفض الحجز</a></td></tr>
+                <tr><td>عمران حسن</td><td>2025/12/23 - 09:30 صباحاً</td><td>القلب والأوعية الدموية</td><td class="action-btns"><a href="acept.html" class="confirm-link">تأكيد الحجز</a><a href="del.html" class="reject-link">رفض الحجز</a></td></tr>
+                <tr><td>جود وليد</td><td>2025/12/23 - 02:00 مساءً</td><td>القلب والأوعية الدموية</td><td class="action-btns"><a href="acept.html" class="confirm-link">تأكيد الحجز</a><a href="del.html" class="reject-link">رفض الحجز</a></td></tr>
+                <tr><td>حسام رمزي</td><td>2025/12/24 - 10:00 صباحاً</td><td>القلب والأوعية الدموية</td><td class="action-btns"><a href="acept.html" class="confirm-link">تأكيد الحجز</a><a href="del.html" class="reject-link">رفض الحجز</a></td></tr>
+                <tr><td>مها سامر</td><td>2025/12/24 - 03:30 مساءً</td><td>القلب والأوعية الدموية</td><td class="action-btns"><a href="acept.html" class="confirm-link">تأكيد الحجز</a><a href="del.html" class="reject-link">رفض الحجز</a></td></tr>
+            </tbody>
+        </table>
+        
+    </div>
+
+</body>
+</html>

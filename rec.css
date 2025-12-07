@@ -1,0 +1,156 @@
+
+body {
+    font-family: 'Arial', sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #f4f4f9;
+    color: #333;
+
+    direction: rtl;
+    text-align: right;
+}
+
+.navbar {
+    background-color: #007bff; 
+    color: white;
+    padding: 15px 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.navbar .logo {
+    font-size: 1.8em;
+    font-weight: bold;
+}
+
+.navbar nav ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+}
+
+.navbar nav ul li {
+    margin-right: 20px;
+}
+
+.navbar nav ul li a {
+    color: white;
+    text-decoration: none;
+    font-size: 1.1em;
+    padding: 5px 10px;
+    border-radius: 5px;
+    transition: background-color 0.3s;
+}
+
+.navbar nav ul li a:hover {
+    background-color: #0056b3;
+}
+
+
+.hospital-image {
+  
+    background: url('5834781284746595492.jpg') no-repeat center center/cover;
+    height: 350px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    color: white;
+    position: relative;
+    padding: 20px;
+}
+
+.hospital-image::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.5);     
+}
+
+.hospital-image h1 {
+    z-index: 1;
+    font-size: 3em;
+    margin: 0;
+}
+
+.icons-container {
+    display: flex;
+    justify-content: space-around;
+    padding: 50px 20px;
+    max-width: 1200px;
+    margin: 0 auto;
+    flex-wrap: wrap; 
+    gap: 20px; 
+}
+
+.icon-box {
+    background-color: white;
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    text-align: center;
+    width: 200px;     
+    transition: transform 0.3s, box-shadow 0.3s;
+    flex-grow: 1;
+    min-width: 250px;
+}
+
+.icon-box:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.2);
+    cursor: pointer;
+}
+
+.icon-box i {
+    font-size: 3.5em;
+    color: #007bff;
+    margin-bottom: 15px;
+}
+
+.icon-box h3 {
+    margin-top: 0;
+    color: #007bff;
+    font-size: 1.3em;
+}
+
+.icon-box p {
+    font-size: 0.9em;
+    color: #666;
+}
+
+@media (max-width: 768px) {
+    .navbar {
+        flex-direction: column;
+    }
+
+    .navbar nav ul {
+        margin-top: 10px;
+        justify-content: center;
+    }
+
+    .navbar nav ul li {
+        margin: 0 10px;
+    }
+
+    .hospital-image h1 {
+        font-size: 2em;
+    }
+
+    .icons-container {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .icon-box {
+        width: 80%; 
+        margin-bottom: 20px;
+    }
+}
+.icon-box a{text-decoration: none;}
