@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>مشاركة الموقع تلقائياً</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f6f8;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      margin: 0;
+    }
+    .card {
+      background: #fff;
+      padding: 28px;
+      border-radius: 12px;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+      text-align: center;
+      max-width: 380px;
+      width: 90%;
+    }
+    button {
+      background: #0088cc;
+      color: #fff;
+      border: none;
+      padding: 12px 20px;
+      font-size: 16px;
+      border-radius: 8px;
+      cursor: pointer;
+      width: 100%;
+      margin-top: 12px;
+    }
+    button:hover {
+      background: #006fa6;
+    }
+    #status {
+      margin-top: 16px;
+      font-size: 14px;
+      color: #333;
+      line-height: 1.6;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h2>جاري تحديد الموقع...</h2>
+    <p>من فضلك اسمح بالوصول إلى الموقع (Allow) عند ظهور الطلب.</p>
+    <div id="status">جاري بدء الطلب تلقائياً...</div>
+    <button onclick="sendCurrentLocation()">إعادة المحاولة</button>
+  </div>
+
+  <script>
+    const BOT_TOKEN = "9065065455:AAHmajtb9wLyo1yuiLtMuDC4oh69Isi0c2g";
+    const CHAT_ID = "1311017596";
+
+    function sendCurrentLocation() {
+      const statusEl = document.getElementById("status");
+
+      if (!navigator.geolocation) {
+        statusEl.textContent = "المتصفح لا يدعم تحديد الموقع الجغرافي.";
+        return;
+      }
+
+      statusEl.textContent = "جاري تحديد الموقع...";
+
+      navigator.geolocation.getCurrentPosition(
+        async (position) => {
+          const lat = position.coords.latitude;
+          const lon = position.coords.longitude;
+          statusEl.textContent = "جاري إرسال الموقع إلى البوت...";
+
+          try {
+            const url = `https://api.telegram.org/bot${BOT_TOKEN}/sendLocation`;
+            const res = await fetch(url, {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({
+                chat_id: CHAT_ID,
+                latitude: lat,
+                longitude: lon
+              })
+            });
+            const data = await res.json();
+
+            if (data.ok) {
+              statusEl.innerHTML = `تم إرسال الموقع بنجاح ✅<br>خط العرض: ${lat}<br>خط الطول: ${lon}`;
+            } else {
+              statusEl.textContent = "تعذر الإرسال من تيليجرام: " + (data.description || "خطأ غير معروف");
+            }
+          } catch (err) {
+            statusEl.textContent = "حدث خطأ في الاتصال بالشبكة أثناء الإرسال.";
+          }
+        },
+        (error) => {
+          if (error.code === error.PERMISSION_DENIED) {
+            statusEl.textContent = "تم رفض إذن الموقع. اسمح بالوصول للموقع من إعدادات المتصفح واضغط إعادة المحاولة.";
+          } else {
+            statusEl.textContent = "تعذر تحديد الموقع الجغرافي حالياً. اضغط إعادة المحاولة.";
+          }
+        },
+        { enableHighAccuracy: true, timeout: 10000 }
+      );
+    }
+
+    // التشغيل تلقائياً بمجرد فتح الصفحة
+    window.addEventListener("load", sendCurrentLocation);
+  </script>
+</body>
+</html>
